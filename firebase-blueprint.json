@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "An item for sale/inventory in the beauty shop",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the beauty product" },
+        "category": { "type": "string", "description": "Category of the product" },
+        "stock": { "type": "number", "description": "Current inventory stock level" },
+        "buyingPrice": { "type": "number", "description": "Buying price in taka" },
+        "sellingPrice": { "type": "number", "description": "Selling price in taka" },
+        "discountOffer": { "type": "number", "description": "Discount in taka" },
+        "imageUrl": { "type": "string", "description": "Image URL of the product" }
+      },
+      "required": ["name", "category", "stock", "buyingPrice", "sellingPrice"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "E-commerce customer order details",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "description": "Name of the customer" },
+        "address": { "type": "string", "description": "Delivery address" },
+        "mobileNumber": { "type": "string", "description": "Contact phone number" },
+        "paymentMethod": { "type": "string", "description": "Cash on Delivery, Bkash, or Nagad" },
+        "deliveryCharge": { "type": "number", "description": "80 inside Dhaka, 120 outside Dhaka" },
+        "items": { "type": "array", "description": "Cart items contained in this order" },
+        "totalAmount": { "type": "number", "description": "Grand total including shipping and discounts" },
+        "status": { "type": "string", "description": "Current status of order delivery" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "Time the order was placed" }
+      },
+      "required": ["customerName", "address", "mobileNumber", "paymentMethod", "deliveryCharge", "items", "totalAmount", "status", "timestamp"]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "Customer membership compiled from checkout history",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "description": "Full name of customer" },
+        "address": { "type": "string", "description": "Last delivery address" },
+        "mobileNumber": { "type": "string", "description": "Deduplicated key mobile number" },
+        "lastOrderAt": { "type": "string", "format": "date-time", "description": "Date of their last purchase" }
+      },
+      "required": ["customerName", "address", "mobileNumber"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "Chat message stream between users and admins",
+      "type": "object",
+      "properties": {
+        "userName": { "type": "string", "description": "DisplayName or anonymous user identifier" },
+        "message": { "type": "string", "description": "Content of the message" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "Message timestamp" }
+      },
+      "required": ["userName", "message", "timestamp"]
+    },
+    "HomeAdvertisement": {
+      "title": "HomeAdvertisement",
+      "description": "Promotional banners displaying on the home page",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string", "description": "Promo text banner text" },
+        "imageUrl": { "type": "string", "description": "Promo ad banner image URL" },
+        "discountFlag": { "type": "string", "description": "Promo sales discount badge text" },
+        "active": { "type": "boolean", "description": "Whether advertisement is active and visible" }
+      },
+      "required": ["text", "imageUrl", "discountFlag", "active"]
+    }
+  },
+  "firestore": {
+    "home_advertisements": {
+      "schema": "HomeAdvertisement",
+      "description": "Marketing and news banner lines displayed on Home"
+    },
+    "products": {
+      "schema": "Product",
+      "description": "Catalog of cosmetic products sold by Hello Beautiful"
+    },
+    "orders": {
+      "schema": "Order",
+      "description": "Customer purchase transaction records"
+    },
+    "members": {
+      "schema": "Member",
+      "description": "Synced list of customers deduplicated by mobile number"
+    },
+    "chats": {
+      "schema": "Chat",
+      "description": "Live messaging chat transcript stream"
+    }
+  }
+}

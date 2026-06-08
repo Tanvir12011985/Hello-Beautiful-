@@ -1,0 +1,6 @@
+{
+  "name": "Hello Beautiful",
+  "description": "Premium Cosmetics and E-Commerce App with intuitive live tracking and back-office stock administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

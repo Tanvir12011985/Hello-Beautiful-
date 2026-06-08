@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net Default-Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    // Auth and Admin checks
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email == "tanvir.khc@gmail.com";
+    }
+    
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    
+    function incoming() {
+      return request.resource.data;
+    }
+    
+    function existing() {
+      return resource.data;
+    }
+    
+    // Products Collection
+    match /products/{productId} {
+      allow read: if true; // Anyone can view products
+      allow create, delete: if isAdmin(); // Only admin can create, delete
+      allow update: if isAdmin() || (incoming().diff(existing()).affectedKeys().hasOnly(['stock']));
+    }
+    
+    // Orders Collection
+    match /orders/{orderId} {
+      allow create: if true; // Anyone can place an order
+      allow get: if true; // Anyone can fetch an order details if they know the order ID (order tracking & slips)
+      allow list, update, delete: if isAdmin(); // Only admin can list, update status, delete orders
+    }
+    
+    // Members Collection
+    match /members/{memberId} {
+      allow create, update: if true; // Created/updated during order checkout
+      allow read, delete: if isAdmin(); // Locked for security (contains telephone, address, etc.)
+    }
+    
+    // Chats Collection
+    match /chats/{chatId} {
+      allow read, write: if true; // Open communication channel for customers & admin
+    }
+    
+    // Home Advertisements
+    match /home_advertisements/{adId} {
+      allow read: if true; // Public viewing of banner advertisements
+      allow write: if isAdmin(); // Managed by admin only
+    }
+  }
+}
